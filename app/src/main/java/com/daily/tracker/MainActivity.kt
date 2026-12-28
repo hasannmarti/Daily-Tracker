@@ -27,8 +27,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val s by vm.state.collectAsStateWithLifecycle()
             val d = LocalDensity.current
-            val colors = if (s.dark) darkColorScheme(primary = Color(0xFF8FB8DE))
-                else lightColorScheme(primary = Color(0xFF1F4E6B), background = Color(0xFFF6F8FA), surface = Color(0xFFF6F8FA))
+            val colors = appColors(s.dark)
+            SideEffect { window.statusBarColor = 0xFF312E81.toInt() }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalDensity provides Density(d.density, d.fontScale * s.scale)) {
                 MaterialTheme(colors) {
                     Surface { if (!s.loading) { if (s.start == null) SetupScreen(vm::begin) else App(s, vm) } }

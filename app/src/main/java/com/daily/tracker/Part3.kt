@@ -34,12 +34,11 @@ import java.time.LocalDate
             }
         }
         item { FilterControls(vm, filter) }
+        item { Tiles(listOf("كل الأيام" to shown.size, "مدوّنة" to started.size, "مكتملة" to done, "ناقصة" to started.size - done, "غير مدوّنة" to shown.size - started.size)) }
         item {
             val averages = if (started.isEmpty()) "لا توجد بيانات كافية حتى الآن."
                 else "متوسط إنجاز المهام: ${started.map { it.percent }.average().toInt()}%\nمتوسط التقييم: ${started.map { it.total }.average().toInt()} / 100"
-            Card(Modifier.fillMaxWidth()) {
-                Text("إجمالي الأيام: ${shown.size}\nبدأ تدوينها: ${started.size}\nمكتملة: $done\nغير مكتملة: ${started.size - done}\nلم يبدأ تدوينها: ${shown.size - started.size}\n$averages", Modifier.padding(14.dp))
-            }
+            Panel { Text(averages) }
         }
         item { Chart("التقييم اليومي (0–100)", shown.map { it to scores[it.id]?.total }, open) }
         item { Chart("نسبة إنجاز المهام (0–100%)", shown.map { it to scores[it.id]?.percent }, open) }
