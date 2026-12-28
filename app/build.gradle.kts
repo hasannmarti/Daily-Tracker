@@ -24,3 +24,5 @@ dependencies { testImplementation("junit:junit:4.13.2") }
 android { defaultConfig { versionCode = 3; versionName = "3.0" } }
 android { defaultConfig { versionCode = 4; versionName = "4.0" }; testOptions { unitTests { isIncludeAndroidResources = true } } }
 dependencies { testImplementation("org.robolectric:robolectric:4.14.1"); testImplementation("androidx.test:core:1.6.1") }
+android { defaultConfig { versionCode = 5; versionName = "5.0" } }
+dependencies { implementation("androidx.compose.animation:animation") }
