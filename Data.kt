@@ -72,8 +72,16 @@ data class MonthInfo(val id: Long, val archived: Boolean, val firstDay: Long, va
 }
 
 // Part 2: add tables keyed by Day.id and raise version with a Migration. Never use destructive migration.
-@Database(entities = [Month::class, Day::class, DayLog::class, Task::class, Item::class], version = 3, exportSchema = false)
-abstract class Db : RoomDatabase() { abstract fun dao(): TrackerDao; abstract fun logs(): LogDao }
+@Entity(tableName = "WebState")
+data class WebState(@PrimaryKey val id: Int = 1, val payload: String)
+
+@Dao interface WebStateDao {
+    @Query("SELECT payload FROM WebState WHERE id = 1") fun load(): String?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) fun save(state: WebState)
+}
+
+@Database(entities = [Month::class, Day::class, DayLog::class, Task::class, Item::class, WebState::class], version = 4, exportSchema = false)
+abstract class Db : RoomDatabase() { abstract fun dao(): TrackerDao; abstract fun logs(): LogDao; abstract fun webState(): WebStateDao }
 
 val Context.store by preferencesDataStore("settings")
 val START = longPreferencesKey("start")
